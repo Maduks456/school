@@ -13,9 +13,11 @@
                 <p>
                     School: {{Auth::user()->schools->first()?->name}}
                 </p>
-                <p>
-                    Class: {{ auth()->user()->classes->first()?->getAttribute('class') }}
-                </p>
+                @if(Auth::user()->role == "Student")
+                    <p>
+                        Class: {{ auth()->user()->classes->first()?->getAttribute('class') }}
+                    </p>
+                @endif
             </div>
             <div>
                 <a href="/">

@@ -6,10 +6,11 @@ use App\Models\Schedule;
 use App\Models\SchoolClass;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class ScheduleController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request): View
     {
         $user = $request->user();
         $validated = $request->validate(['class_id' => ['nullable', 'integer', 'min:1']]);

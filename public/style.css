@@ -1,6 +1,11 @@
 body {
     margin: 0;
 }
+.gap{
+    width: 30px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
 
 .light-page {
     min-height: 100vh;

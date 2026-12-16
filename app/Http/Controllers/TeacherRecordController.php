@@ -15,9 +15,9 @@ abstract class TeacherRecordController extends Controller
     /**
      * @return array{classes: \Illuminate\Database\Eloquent\Collection<int, SchoolClass>, selectedClassId: ?int, schoolClass: ?SchoolClass, students: \Illuminate\Database\Eloquent\Collection<int, User>, subjects: Collection<int, Subject>}
      */
-    protected function formData(Request $request, User $teacher): array
+    protected function getTeacherFormOptions(Request $request, User $teacher): array
     {
-        $validated = $request->validate(['class_id' => ['nullable', 'integer', 'min:1']]);
+        $filters = $request->validate(['class_id' => ['nullable', 'integer', 'min:1']]);
         $classes = SchoolClass::query()
             ->with('school')
             ->whereHas('schedules.userSubject', function (Builder $query) use ($teacher): void {
@@ -26,7 +26,7 @@ abstract class TeacherRecordController extends Controller
             ->orderBy('school_id')
             ->orderBy('class')
             ->get();
-        $selectedClassId = isset($validated['class_id']) ? (int) $validated['class_id'] : null;
+        $selectedClassId = isset($filters['class_id']) ? (int) $filters['class_id'] : null;
         $schoolClass = $selectedClassId === null ? null : $classes->firstWhere('id', $selectedClassId);
 
         abort_if($selectedClassId !== null && $schoolClass === null, 404);
@@ -54,7 +54,7 @@ abstract class TeacherRecordController extends Controller
     /**
      * @param  array{class_id: int|string, student_id: int|string, subject_id: int|string}  $validated
      */
-    protected function ensureCanRecord(User $teacher, array $validated): void
+    protected function authorizeRecord(User $teacher, array $validated): void
     {
         $studentBelongsToClass = User::query()
             ->whereKey($validated['student_id'])
@@ -74,7 +74,7 @@ abstract class TeacherRecordController extends Controller
         abort_unless($studentBelongsToClass && $teacherTeachesSubjectInClass, 404);
     }
 
-    protected function teacher(Request $request): User
+    protected function requireTeacher(Request $request): User
     {
         $user = $request->user();
 

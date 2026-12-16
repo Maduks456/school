@@ -18,7 +18,7 @@
             <form action="{{ route('login') }}" method="POST" class="slop-form">
                 @csrf
                 <label for="email">Email</label>
-                <input class="slop-w-full" id="email" type="email" name="email" value="{{ old('email') }}" placeholder="you@example.com" autocomplete="email" required>
+                <input class="slop-w-full"  id="email" type="email" name="email" value="{{ old('email') }}" placeholder="you@example.com" autocomplete="email" required>
 
                 <label for="password">Password</label>
                 <input class="slop-w-full" id="password" type="password" name="password" autocomplete="current-password" required>

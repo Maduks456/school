@@ -11,10 +11,10 @@ class GradeController extends TeacherRecordController
 {
     public function create(Request $request): View
     {
-        $teacher = $this->teacher($request);
-        $formData = $this->formData($request, $teacher);
+        $teacher = $this->requireTeacher($request);
+        $formOptions = $this->getTeacherFormOptions($request, $teacher);
 
-        return view('teacher-records.create', $formData + [
+        return view('teacher-records.create', $formOptions + [
             'title' => 'Add a grade',
             'createRoute' => 'grades.create',
             'storeRoute' => 'grades.store',
@@ -24,15 +24,15 @@ class GradeController extends TeacherRecordController
 
     public function store(Request $request): RedirectResponse
     {
-        $teacher = $this->teacher($request);
+        $teacher = $this->requireTeacher($request);
         $validated = $request->validate([
-            'class_id' => ['required', 'integer', 'min:1'],
-            'student_id' => ['required', 'integer', 'exists:users,id'],
-            'subject_id' => ['required', 'integer', 'exists:subjects,id'],
-            'grade' => ['required', 'integer', 'min:1', 'max:10'],
+            'class_id' => 'required|integer|min:1',
+            'student_id' => 'required|exists:users,id',
+            'subject_id' => 'required|exists:subjects,id',
+            'grade' => 'required|integer|min:1|max:10',
         ]);
 
-        $this->ensureCanRecord($teacher, $validated);
+        $this->authorizeRecord($teacher, $validated);
 
         Grade::create([
             'grade' => $validated['grade'],

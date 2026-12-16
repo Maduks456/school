@@ -12,11 +12,10 @@
     @auth
         <main class="slop-content-layer slop-container slop-section">
             <section class="slop-card welcome-card">
-                <h1 class="slop-h2">Welcome, {{ auth()->user()->name }}</h1>
-                <p class="slop-muted">Your school information is ready.</p>
-                <a class="slop-btn slop-btn-primary" href="{{ route('schedule') }}">View schedule</a>
+                <h1 class="slop-h2">Hey {{ auth()->user()->name }} :-)</h1>
+                <p class="slop-muted">Are you exated to look at school? I know your not.</p>
             </section>
-
+            <div class="gap"></div>
             @if(auth()->user()->role === 'Student')
                 <div class="slop-grid-2">
                     <section class="slop-card">
