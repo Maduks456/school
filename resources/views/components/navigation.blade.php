@@ -1,8 +1,11 @@
+@props(['slopstrap' => false])
+
 <header>
     @guest
+    <div ></div>
     @endguest
     @auth
-        <nav>
+        <nav class="site-nav">
             <div>
                 <p>
                    User: {{Auth::user()->name}} {{Auth::user()->surname}}
@@ -16,14 +19,14 @@
             </div>
             <div>
                 <a href="/">
-                    <button>
+                    <button class="{{ $slopstrap ? 'slop-btn slop-btn-ghost slop-btn-sm' : '' }}">
                         Start page
                     </button>
                 </a>
             </div>
             <div>
                 <a href="/schedule">
-                    <button>
+                    <button class="{{ $slopstrap ? 'slop-btn slop-btn-ghost slop-btn-sm' : '' }}">
                         Schedule
                     </button>
                 </a>
@@ -31,14 +34,14 @@
             @if(Auth::user()->role == "Teacher")
                 <div>
                     <a href="/grade">
-                        <button>
+                        <button class="{{ $slopstrap ? 'slop-btn slop-btn-ghost slop-btn-sm' : '' }}">
                             Grading menu
                         </button>
                     </a>
                 </div>
                 <div>
                     <a href="/delay">
-                        <button>
+                        <button class="{{ $slopstrap ? 'slop-btn slop-btn-ghost slop-btn-sm' : '' }}">
                             Delay menu
                         </button>
                     </a>
@@ -47,7 +50,7 @@
             <div>
                 <form action="/logout" method="POST">
                     @csrf
-                    <button type="submit">Logout</button>
+                    <button class="{{ $slopstrap ? 'slop-btn slop-btn-ghost slop-btn-sm' : '' }}" type="submit">Logout</button>
                 </form>
             </div>
         </nav>

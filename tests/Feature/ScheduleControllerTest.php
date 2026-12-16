@@ -26,6 +26,8 @@ class ScheduleControllerTest extends TestCase
         $response = $this->actingAs($admin)->get(route('schedule'));
 
         $response->assertOk();
+        $response->assertSee('class="light-page"', false);
+        $response->assertDontSee('slopstrap/slopstrap.css');
         $response->assertSee('Dave Brown');
         $response->assertSee('Linda Kalnina');
         $response->assertViewHas('classes', function (Collection $classes) use ($expectedClassIds): bool {

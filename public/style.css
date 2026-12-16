@@ -1,0 +1,158 @@
+body {
+    margin: 0;
+}
+
+.light-page {
+    min-height: 100vh;
+    color: #172033;
+    background: #f4f7fb;
+    color-scheme: light;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.light-page header {
+    background: #ffffff;
+    border-bottom: 1px solid #dce3ed;
+}
+
+.site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0.75rem 1.25rem;
+}
+
+.site-nav > div:first-child {
+    margin-right: auto;
+}
+
+.site-nav p {
+    margin: 0.15rem 0;
+}
+
+.light-page .site-nav a button,
+.light-page .site-nav form button,
+.light-button {
+    display: inline-block;
+    padding: 0.6rem 1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.6rem;
+    color: #172033;
+    background: #ffffff;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.light-page .site-nav a button:hover,
+.light-page .site-nav form button:hover,
+.light-button:hover {
+    background: #eaf0f8;
+}
+
+.light-main {
+    display: grid;
+    gap: 1.25rem;
+    width: min(calc(100% - 2rem), 1100px);
+    margin: 0 auto;
+    padding: 2rem 0 4rem;
+}
+
+.light-card {
+    padding: 1.5rem;
+    border: 1px solid #dce3ed;
+    border-radius: 1rem;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgb(15 23 42 / 5%);
+}
+
+.light-card h2 {
+    margin-top: 0;
+}
+
+.light-list {
+    display: grid;
+    gap: 0.5rem;
+    padding-left: 1.25rem;
+}
+
+.light-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.75rem;
+    padding: 1rem;
+    border: 1px solid #dce3ed;
+    border-radius: 0.8rem;
+    background: #ffffff;
+}
+
+.light-filter label {
+    display: grid;
+    gap: 0.35rem;
+}
+
+.light-filter select {
+    min-width: 16rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.5rem;
+    color: #172033;
+    background: #ffffff;
+    font: inherit;
+}
+
+.schedule-day h2 {
+    margin-bottom: 1rem;
+}
+
+.schedule-lessons {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.schedule-lesson {
+    display: grid;
+    grid-template-columns: 5rem 7rem minmax(8rem, 1fr) minmax(8rem, 1fr);
+    gap: 0.75rem;
+    align-items: center;
+    margin: 0;
+    padding: 0.8rem;
+    border-radius: 0.6rem;
+    background: #f4f7fb;
+}
+
+.auth-card {
+    max-width: 32rem;
+    margin: 0 auto;
+}
+
+.welcome-card {
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+.slop-form {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+}
+
+.auth-errors ul {
+    margin: 0;
+    padding-left: 1.25rem;
+}
+
+@media (max-width: 650px) {
+    .schedule-lesson {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .welcome-card {
+        padding: 2rem 1.25rem;
+    }
+}

@@ -71,6 +71,8 @@ class TeacherGradeAndDelayTest extends TestCase
         $this->actingAs($teacher)
             ->get(route('grades.create', ['class_id' => $schoolClass->id]))
             ->assertOk()
+            ->assertSee('slopstrap/slopstrap.css')
+            ->assertSee('class="slop-card auth-card"', false)
             ->assertViewHas('classes', function (Collection $classes): bool {
                 return $classes->pluck('class')->all() === ['10A'];
             })
